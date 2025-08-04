@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page</title>
+    <link rel="icon" href="/Instagram_logo_2022.svg.png">
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <h1>Instagram Posts</h1>
+
+    <% for (let p of posts) { %>
+        <div class="post">
+            <div class="post-header"><%= p.username %></div>
+            <img class="post-image" src="<%= p.image %>" alt="Image not found">
+            <div class="post-caption"><%= p.caption %></div>
+            <div class="actions">
+                <a href="/home/<%=p.id%>">View</a>
+                <a href="/home/<%=p.id%>/edit">Edit</a>
+                <form method="post" action="/home/<%=p.id%>?_method=DELETE">
+                    <button>Delete</button>
+                </form>
+            </div>
+        </div>
+    <% } %>
+
+    <a class="create-link" href="/home/new">+ Create New Post</a>
+</body>
+</html>
